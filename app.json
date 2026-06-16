@@ -1,25 +1,73 @@
 {
   "expo": {
-    "name": "_init",
-    "slug": "_init",
+    "name": "Deadline",
+    "slug": "deadline-reminder",
+    "scheme": "deadline",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#0B0317"
+    },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.deadline.reminder",
+      "infoPlist": {
+        "NSCalendarsUsageDescription": "Deadline writes far-horizon reminders to your calendar so you never miss a due date.",
+        "NSCalendarsFullAccessUsageDescription": "Deadline writes far-horizon reminders to your calendar so you never miss a due date.",
+        "NSPhotoLibraryUsageDescription": "Attach a photo of an assignment brief or rubric.",
+        "NSCameraUsageDescription": "Take a photo of an assignment brief to attach it."
+      }
     },
     "android": {
+      "package": "com.deadline.reminder",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0B0317",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.READ_CALENDAR",
+        "android.permission.WRITE_CALENDAR"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-dev-client",
+      [
+        "expo-notifications",
+        {
+          "color": "#FF45BA"
+        }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "Deadline writes far-horizon reminders to your calendar so you never miss a due date."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Attach a photo of an assignment brief or rubric.",
+          "cameraPermission": "Take a photo of an assignment brief to attach it."
+        }
+      ],
+      "expo-document-picker",
+      "@react-native-community/datetimepicker"
+    ],
+    "extra": {
+      "posthogApiKey": "",
+      "posthogHost": "https://us.i.posthog.com"
     }
   }
 }

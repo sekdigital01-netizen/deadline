@@ -1,0 +1,1 @@
+ALTER TABLE `assignments` ADD `missed_at` integer;
